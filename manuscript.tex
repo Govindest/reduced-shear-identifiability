@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\title{Nonidentifiability from finitely many averaged reduced-shear bins}
+\author{MathLab research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a subcritical single-lens-plane mean reduced-shear model, any finite number of known, smooth, strictly stochastically ordered source-efficiency densities can admit identical nonzero data at two distinct convergences. We construct such bin laws for any prescribed pair of convergences and realize the equality over a disk with smooth nonnegative lenses. We characterize identification for fixed calibrations via an explicit ratio curve and give quantitative sufficient conditions and calibration stability bounds.
+\end{abstract}
+
+\section{Model and statement}
+For efficiency $x\in[0,1]$, normalized convergence $k\in[0,1)$, and complex shear $|\gamma|<1-k$, set $w_k(x)=x/(1-kx)$. With conditionally rotationally symmetric intrinsic ellipticities and fixed normalized effective bin laws $\mu_i$, the mean reduced shear is $\gamma M_i(k)$, where $M_i(k)=\int w_k\,d\mu_i$ \cite{ss,bls}. We consider the bin means and a single lens plane. Redshift-resolved data, lens-dependent source selection, and additional observables are outside this model.
+
+\begin{theorem}
+Given any $0\le a<b<1$ and finite $m\ge2$, there exist $m$ linearly independent smooth probability densities supported on $[0,1]$, strictly positive on $(0,1)$ and strictly first-order stochastically ordered at every interior threshold, for which the mean vectors at $a$ and $b$ coincide after choosing arbitrarily small positive shears. Smooth compactly supported nonnegative thin-lens mass distributions can give those identical nonzero mean fields throughout an observing disk.
+\end{theorem}
+
+\section{Construction}
+Write $r(x)=(1-ax)/(1-bx)$. Choose $0<u<v<z<1$ small enough that $\rho=r(u)r(v)<r(z)$, and set $h=w_b-\rho w_a$. The two divided differences give $h(u)=h(v)<0<h(z)$, and $h'(x)=(r(x)^2-\rho)/(1-ax)^2$, with opposite nonzero slopes at $u$ and $v$. Replace each atom by a narrow translated smooth bump. As the second center varies across a bracket around $v$, its $h$ moment crosses that of the bump at $u$. The supports stay separated.
+
+Let $g_0$ be a smooth density positive on $(0,1)$ and flat at the endpoints. Set $g_1(x)=g_0(x)(1+x-\int xg_0(x)\,dx)$. The two densities are normalized. For every interior threshold the integral of $g_1-g_0$ from the left is strictly negative: below the mean the integrand has negative sign, and above it the integral is the negative of the positive right tail. Mix a sufficiently small common positive fraction of $g_0$ into the lower bump and of $g_1$ into the upper one. The bracket persists, so a choice of upper center yields equal negative $h$ moments and strict stochastic ordering. Mix both with the same fraction of a narrow bump near $z$ to make their common moment zero. Denote the resulting densities by $f_0,f_1$.
+
+Choose $m$ distinct increasing weights in $(0,1)$ and let $f_i^*$ be the corresponding interpolants from $f_0$ to $f_1$. In disjoint compact subintervals of the interior, choose nonzero smooth functions $\psi_i$ with zero integral and zero $h$ moment, by solving two linear equations on three disjoint bumps. Reserve a separate open interval free of all bump supports. For a sufficiently small common $\varepsilon>0$, the functions $f_i=f_i^*+\varepsilon\psi_i$ are positive and their consecutive cumulative gaps stay strict on the compact perturbation region. The gaps outside it are unchanged. Any linear relation first forces both aggregate interpolant coefficients to vanish on the reserved interval because $g_1/g_0$ varies there. Then disjoint supports force every perturbation coefficient to vanish. Finally $M_i(b)=\rho M_i(a)$ for every $i$. Taking $\gamma_b=\gamma_a/\rho$ with sufficiently small positive $\gamma_a$ proves the collision.
+
+For its field realization at a pair $(k,g)$, choose a smooth compact radial convergence equal to $k$ on a disk larger than the observation disk. Its interior potential is $k|z|^2/2$ up to a constant. Outside this disk add the annulus $L(r)(1-\cos(2\phi)/2)$ with a nonnegative smooth radial bump $L$ chosen so $\int L(r)\,dr/r=2g$. In the logarithmic potential $\pi^{-1}\int\kappa(\zeta)\log|z-\zeta|\,dA$, the interior angular expansion keeps only the constant and second harmonic. The latter is $(\int L(r)\,dr/r)\operatorname{Re}(z^2)/4$. The resulting field has uniform convergence $k$ and real shear $g$ on the observed disk. Subcriticality is asserted on that disk.
+
+\section{Identifiability and stability}
+When bin 1 is informative, fixed calibration is identifiable for nonzero shear if and only if the curve $k\mapsto (M_i(k)/M_1(k))_{i>1}$ is injective on the parameter interval. A self-intersection yields a collision by rescaling a sufficiently small shear. Additional bins resolve a specified collision precisely when their $h$ moments are nonzero.
+
+For separated positive-efficiency supports with a gap $g>0$, the derivative of the log ratio of the upper to the lower bin is at least $g$. In fact it is the difference of expectations of $w_k$ under the respective $w_k$-tilted laws, and $\partial_xw_k\ge1$. A fixed support error of radius $d<g/2$ preserves the derivative bound $g-2d$. With overlapping supports, a nonconstant nondecreasing likelihood ratio $R=d\mu_j/d\mu_i$ on positive efficiencies suffices. Under the $w_k$-tilted lower law the derivative equals $\operatorname{Cov}(w_k,R)/\mathbb E R$. Its numerator is strictly positive by the independent-copy covariance identity.
+
+A quantitative comparison is also possible for uncertain known-error calibrations. On $[0,K]$ with $K<1$, the function $x\mapsto w_k(x)$ is $(1-K)^{-2}$-Lipschitz. If each calibrated law is within Wasserstein distance $d$ of its nominal law and the relevant nominal moments are at least $m_0>d/(1-K)^2$, each log moment differs by at most $q/(m_0-q)$ for $q=d/(1-K)^2$. Thus the nominal log ratio differs by at most $2q/(m_0-q)$. A nominal derivative lower bound $g_0>0$ confines any two parameter values compatible with the same ratio to separation at most $4q/[(m_0-q)g_0]$.
+
+For independently variable compact convex bin calibrations, at fixed $k$ let $[L_i(k),U_i(k)]$ be the admissible moment interval. Nonzero data with a common phase and magnitudes $y_i$ are feasible precisely when $(0,1-k)\cap\bigcap_i[y_i/U_i(k),y_i/L_i(k)]$ is nonempty. An upper moment zero is infeasible, and a zero lower bound means an infinite upper endpoint. Shared nuisance parameters require joint feasible moments.
+
+\section{Scope and provenance}
+The collision is a loss of identification after averaging over known bin laws. It does not follow from the classical single-plane mass-sheet symmetry. Seitz and Schneider already studied the use of higher ellipticity moments to resolve a related degeneracy and discussed its observational limitations. Later literature studies magnification, flexion and survey calibration; these use data or assumptions outside the exact mean-only model \cite{ss,bls,des}. The rational replay provides finite arithmetic controls for the collision and ordering, while the smooth claim follows from the written construction. No astronomical survey data were analyzed. Priority is provisional.
+
+MathLab identifies the project. AI systems contributed substantively to discovery, proof development, drafting, and internal verification. This research note is staged for review and has not undergone human peer review.
+\begin{thebibliography}{9}
+\bibitem{ss} C. Seitz and P. Schneider, \emph{Steps towards nonlinear cluster inversion through gravitational distortions. III}, \href{https://arxiv.org/abs/astro-ph/9601079}{arXiv:astro-ph/9601079}.
+\bibitem{bls} M. Brada\v{c}, M. Lombardi, and P. Schneider, \emph{Mass-sheet degeneracy in statistical weak lensing cluster mass reconstructions}, \href{https://arxiv.org/abs/astro-ph/0405357}{arXiv:astro-ph/0405357}.
+\bibitem{des} DES Collaboration, \emph{Dark Energy Survey Year 3 Results: Redshift Calibration of the Weak Lensing Source Galaxies}, \href{https://arxiv.org/abs/2012.08566}{arXiv:2012.08566}.
+\end{thebibliography}
+\end{document}

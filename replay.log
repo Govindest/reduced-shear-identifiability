@@ -1,0 +1,2 @@
+Passed 12 exact collision cases, including 10 bins and weak convergence; all rank, ordering, and second-moment checks passed.
+729 exact controls passed; certified derivative floor 19/210.
